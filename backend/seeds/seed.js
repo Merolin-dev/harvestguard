@@ -4,6 +4,7 @@ const config = require('../config/environment');
 const District = require('../models/District');
 const Warehouse = require('../models/Warehouse');
 const WarehouseManager = require('../models/WarehouseManager');
+const Farmer = require('../models/Farmer');
 const districtsData = require('./districts');
 const warehousesData = require('./warehouses');
 
@@ -18,6 +19,7 @@ const seedDatabase = async () => {
     await District.deleteMany({});
     await Warehouse.deleteMany({});
     await WarehouseManager.deleteMany({});
+    await Farmer.deleteMany({});
 
     // Seed districts
     console.log('📍 Seeding 38 Tamil Nadu districts...');
@@ -48,11 +50,22 @@ const seedDatabase = async () => {
     manager.warehouseId = createdWarehouses[0]._id;
     await manager.save();
 
+    // Create a default farmer
+    console.log('🌾 Creating default test farmer...');
+    await Farmer.create({
+      name: 'Test Farmer',
+      email: 'farmer@harvestguard.com',
+      mobile: '9876543210',
+      password: 'farmer123',
+      address: '12, Anna Nagar, Chennai',
+      district: 'Chennai',
+    });
+    console.log('✅ Default farmer created (email: farmer@harvestguard.com, password: farmer123)');
+
     console.log('\n🎉 Database seeded successfully!');
     console.log('\n📋 Test Credentials:');
-    console.log('   Manager Email: manager@harvestguard.com');
-    console.log('   Manager Password: manager123');
-    console.log('\n   Register as a farmer through the app.');
+    console.log('   Farmer  Email: farmer@harvestguard.com  | Password: farmer123');
+    console.log('   Manager Email: manager@harvestguard.com | Password: manager123');
 
     process.exit(0);
   } catch (error) {

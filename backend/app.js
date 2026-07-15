@@ -15,9 +15,21 @@ const notificationRoutes = require('./routes/notificationRoutes');
 
 const app = express();
 
-// Security middleware
-app.use(helmet());
-app.use(cors());
+// CORS must come BEFORE helmet so its headers are not overridden
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+  credentials: false,
+}));
+
+// Handle preflight OPTIONS requests for all routes
+app.options('*', cors());
+
+// Security middleware (after CORS)
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+}));
 
 // Rate limiting
 const limiter = rateLimit({
