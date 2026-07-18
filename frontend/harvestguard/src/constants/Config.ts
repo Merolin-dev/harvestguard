@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 
 // Edit this to your machine's local IP address if testing on a physical device
-export const LOCAL_DEV_IP = '10.0.2.2';
+export const LOCAL_DEV_IP = '10.40.209.98';
 
 export const ApiConfig = {
   get baseUrl() {

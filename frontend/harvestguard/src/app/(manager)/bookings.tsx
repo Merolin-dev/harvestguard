@@ -231,7 +231,7 @@ export default function ManagerBookingsScreen() {
             </View>
             <Text style={styles.emptyTitle}>No {activeTab !== 'All' ? activeTab : ''} Bookings Found</Text>
             <Text style={styles.emptySubtitle}>
-              There are currently no bookings with status '{activeTab}'. Pull down to refresh or switch tabs.
+              There are currently no bookings with status &apos;{activeTab}&apos;. Pull down to refresh or switch tabs.
             </Text>
           </View>
         ) : (

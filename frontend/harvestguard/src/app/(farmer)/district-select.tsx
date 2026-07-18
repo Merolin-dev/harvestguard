@@ -78,7 +78,7 @@ export default function DistrictSelectionScreen() {
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Ionicons name="search-outline" size={48} color={AppColors.textSecondary} />
-            <Text style={styles.emptyText}>No districts found matching "{searchQuery}"</Text>
+            <Text style={styles.emptyText}>No districts found matching &quot;{searchQuery}&quot;</Text>
           </View>
         }
       />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Platform, KeyboardAvoidingView } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
@@ -9,10 +9,9 @@ import { CustomButton } from '../../../components/CustomButton';
 import { CustomTextField } from '../../../components/CustomTextField';
 import { PopupMessage } from '../../../components/PopupMessage';
 import { AppColors } from '../../../constants/Colors';
-import { AppStrings } from '../../../constants/Config';
+import { AppStrings, ApiConfig } from '../../../constants/Config';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { apiFetch } from '../../../utils/api';
-import { ApiConfig } from '../../../constants/Config';
 
 export default function BookingFormScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -43,7 +42,7 @@ export default function BookingFormScreen() {
     } else {
       fetchWarehouseDetails(id);
     }
-  }, [id]);
+  }, [id, warehouses, nearbyWarehouses]);
 
   const fetchWarehouseDetails = async (warehouseId: string) => {
     setIsLoading(true);
@@ -63,7 +62,7 @@ export default function BookingFormScreen() {
     }
   };
 
-  const handleHarvestDateChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
+  const handleHarvestDateChange = useCallback((event: DateTimePickerEvent, selectedDate?: Date) => {
     setShowHarvestPicker(Platform.OS === 'ios');
     if (selectedDate) {
       setHarvestDate(selectedDate);
@@ -72,14 +71,14 @@ export default function BookingFormScreen() {
         setStorageDate(new Date(selectedDate.getTime() + 24 * 60 * 60 * 1000));
       }
     }
-  };
+  }, [storageDate]);
 
-  const handleStorageDateChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
+  const handleStorageDateChange = useCallback((event: DateTimePickerEvent, selectedDate?: Date) => {
     setShowStoragePicker(Platform.OS === 'ios');
     if (selectedDate) {
       setStorageDate(selectedDate);
     }
-  };
+  }, []);
 
   const validate = () => {
     const errors: Record<string, string> = {};

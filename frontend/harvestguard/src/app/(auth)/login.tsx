@@ -49,82 +49,88 @@ export default function LoginScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}
-    >
-      <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
-        {/* Top green illustration / background overlay */}
-        <View style={styles.topIllustration}>
-          <View style={styles.iconCircle}>
-            <Ionicons name="leaf" size={48} color="#FFFFFF" />
-          </View>
-          <Text style={styles.title}>{AppStrings.appName}</Text>
-          <Text style={styles.tagline}>{AppStrings.tagline}</Text>
+<ImageBackground source={require('../../assets/login_background.png')} style={styles.background}>
+  <KeyboardAvoidingView
+    behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    style={styles.container}
+  >
+    <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
+      {/* Top green illustration / background overlay */}
+      <View style={styles.topIllustration}>
+        <View style={styles.iconCircle}>
+          <Ionicons name="leaf" size={48} color="#FFFFFF" />
         </View>
+        <Text style={styles.title}>{AppStrings.appName}</Text>
+        <Text style={styles.tagline}>{AppStrings.tagline}</Text>
+      </View>
 
-        {/* Card containing login inputs */}
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>{AppStrings.loginTitle}</Text>
-          <View style={styles.divider} />
+      {/* Card containing login inputs */}
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>{AppStrings.loginTitle}</Text>
+        <View style={styles.divider} />
 
-          <CustomTextField
-            placeholder={AppStrings.emailHint}
-            value={email}
-            onChangeText={(text) => {
-              setEmail(text);
-              if (errors.email) setErrors({ ...errors, email: undefined });
-            }}
-            keyboardType="email-address"
-            prefixIcon="mail-outline"
-            error={errors.email}
-          />
+        <CustomTextField
+          placeholder={AppStrings.emailHint}
+          value={email}
+          onChangeText={(text) => {
+            setEmail(text);
+            if (errors.email) setErrors({ ...errors, email: undefined });
+          }}
+          keyboardType="email-address"
+          prefixIcon="mail-outline"
+          error={errors.email}
+        />
 
-          <CustomTextField
-            placeholder={AppStrings.passwordHint}
-            value={password}
-            onChangeText={(text) => {
-              setPassword(text);
-              if (errors.password) setErrors({ ...errors, password: undefined });
-            }}
-            isPassword={true}
-            prefixIcon="lock-closed-outline"
-            error={errors.password}
-          />
+        <CustomTextField
+          placeholder={AppStrings.passwordHint}
+          value={password}
+          onChangeText={(text) => {
+            setPassword(text);
+            if (errors.password) setErrors({ ...errors, password: undefined });
+          }}
+          isPassword={true}
+          prefixIcon="lock-closed-outline"
+          error={errors.password}
+        />
 
-          <TouchableOpacity style={styles.forgotBtn} activeOpacity={0.7}>
-            <Text style={styles.forgotText}>{AppStrings.forgotPassword}</Text>
-          </TouchableOpacity>
+        <TouchableOpacity style={styles.forgotBtn} activeOpacity={0.7}>
+          <Text style={styles.forgotText}>{AppStrings.forgotPassword}</Text>
+        </TouchableOpacity>
 
-          <CustomButton
-            text={AppStrings.farmerLogin}
-            isLoading={isLoading}
-            onPressed={() => handleLogin('farmer')}
-            style={styles.loginBtn}
-          />
+        <CustomButton
+          text={AppStrings.farmerLogin}
+          isLoading={isLoading}
+          onPressed={() => handleLogin('farmer')}
+          style={styles.loginBtn}
+        />
 
-          <CustomButton
-            text={AppStrings.managerLogin}
-            isOutlined={true}
-            isLoading={isLoading}
-            onPressed={() => handleLogin('manager')}
-            style={styles.outlinedLoginBtn}
-          />
-        </View>
+        <CustomButton
+          text={AppStrings.managerLogin}
+          isOutlined={true}
+          isLoading={isLoading}
+          onPressed={() => handleLogin('manager')}
+          style={styles.outlinedLoginBtn}
+        />
+      </View>
 
-        {/* Register navigation link */}
-        <View style={styles.registerContainer}>
-          <Text style={styles.noAccountText}>{AppStrings.noAccount}</Text>
-          <TouchableOpacity onPress={() => router.push('/(auth)/register')} activeOpacity={0.7}>
-            <Text style={styles.registerText}>{AppStrings.register}</Text>
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      {/* Register navigation link */}
+      <View style={styles.registerContainer}>
+        <Text style={styles.noAccountText}>{AppStrings.noAccount}</Text>
+        <TouchableOpacity onPress={() => router.push('/(auth)/register')} activeOpacity={0.7}>
+          <Text style={styles.registerText}>{AppStrings.register}</Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
+  </KeyboardAvoidingView>
+</ImageBackground>
   );
+
 }
 
 const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     backgroundColor: '#F1F8E9',
